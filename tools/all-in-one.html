@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>生活小工具整合版</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body class="bg-white text-black dark:bg-zinc-900 dark:text-white min-h-screen flex flex-col md:flex-row">
+  <!-- 側邊欄 -->
+<aside class="w-full md:w-64 bg-zinc-100 dark:bg-zinc-800 p-4 flex-shrink-0">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-xl font-bold">小工具選單</h1>
+    <button onclick="document.documentElement.classList.toggle('dark')" class="text-sm px-2 py-1 border rounded">🌗</button>
+  </div>
+
+  <nav class="flex flex-col gap-2">
+    <a href="temp-converter.html" class="tool-btn">🌡️ 溫度轉換</a>
+    <a href="salary-calculator.html" class="tool-btn">💰 薪資試算</a>
+    <a href="bmi-calculator.html" class="tool-btn">⚖️ BMI</a>
+    <a href="age-calculator.html" class="tool-btn">🎂 年齡</a>
+    <a href="savings-estimator.html" class="tool-btn">🏦 儲蓄</a>
+    <a href="cm-to-inch.html" class="tool-btn">📏 公分轉英吋</a>
+    <a href="../index.html" class="tool-btn">🏠 回到主頁</a>
+  </nav>
+</aside>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 p-6 max-w-3xl mx-auto">
+    <div id="temp" class="tool hidden">
+      <h2 class="text-2xl font-semibold mb-4">🌡️ 溫度轉換器</h2>
+      <input id="celsius" type="number" class="input" placeholder="攝氏">
+      <button onclick="convertTemp()" class="btn">轉換</button>
+      <p id="tempResult" class="mt-4 font-bold"></p>
+    </div>
+
+    <div id="salary" class="tool hidden">
+      <h2 class="text-2xl font-semibold mb-4">💰 薪資試算</h2>
+      <input id="monthly" type="number" class="input" placeholder="月薪">
+      <button onclick="calcSalary()" class="btn">年薪試算</button>
+      <p id="salaryResult" class="mt-4 font-bold"></p>
+    </div>
+
+    <div id="bmi" class="tool hidden">
+      <h2 class="text-2xl font-semibold mb-4">⚖️ BMI 計算機</h2>
+      <input id="height" type="number" class="input" placeholder="身高 cm">
+      <input id="weight" type="number" class="input mt-2" placeholder="體重 kg">
+      <button onclick="calcBMI()" class="btn">計算</button>
+      <p id="bmiResult" class="mt-4 font-bold"></p>
+    </div>
+
+    <div id="age" class="tool hidden">
+      <h2 class="text-2xl font-semibold mb-4">🎂 年齡試算</h2>
+      <input id="birthYear" type="number" class="input" placeholder="出生年份">
+      <button onclick="calcAge()" class="btn">計算</button>
+      <p id="ageResult" class="mt-4 font-bold"></p>
+    </div>
+
+    <div id="savings" class="tool hidden">
+      <h2 class="text-2xl font-semibold mb-4">🏦 儲蓄累積試算</h2>
+      <input id="saveMonth" type="number" class="input" placeholder="每月儲蓄">
+      <input id="saveYears" type="number" class="input mt-2" placeholder="年數">
+      <button onclick="calcSavings()" class="btn">計算</button>
+      <p id="saveResult" class="mt-4 font-bold"></p>
+    </div>
+
+    <div id="length" class="tool hidden">
+      <h2 class="text-2xl font-semibold mb-4">📏 公分轉英吋</h2>
+      <input id="cm" type="number" class="input" placeholder="輸入公分">
+      <button onclick="convertCM()" class="btn">轉換</button>
+      <p id="cmResult" class="mt-4 font-bold"></p>
+    </div>
+    
+  </main>
+
+  <style>
+    .tool-btn {
+      @apply inline-flex items-center gap-2 w-full px-3 py-2 text-left rounded 
+      bg-white dark:bg-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-600 transition;
+    }
+    .input {
+      @apply p-2 border rounded w-full text-black;
+    }
+    .btn {
+      @apply mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600;
+    }
+  </style>
+
+  <script>
+    function showTool(id) {
+      document.querySelectorAll('.tool').forEach(t => t.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function convertTemp() {
+      const c = parseFloat(document.getElementById('celsius').value);
+      const f = c * 9 / 5 + 32;
+      document.getElementById('tempResult').textContent = `${c}°C = ${f.toFixed(1)}°F`;
+    }
+
+    function calcSalary() {
+      const m = parseFloat(document.getElementById('monthly').value);
+      document.getElementById('salaryResult').textContent = `年薪約 ${m * 12} 元`;
+    }
+
+    function calcBMI() {
+      const h = parseFloat(document.getElementById('height').value) / 100;
+      const w = parseFloat(document.getElementById('weight').value);
+      const bmi = w / (h * h);
+      document.getElementById('bmiResult').textContent = `你的 BMI：${bmi.toFixed(2)}`;
+    }
+
+    function calcAge() {
+      const y = parseInt(document.getElementById('birthYear').value);
+      const age = new Date().getFullYear() - y;
+      document.getElementById('ageResult').textContent = `你今年 ${age} 歲`;
+    }
+
+    function calcSavings() {
+      const m = parseFloat(document.getElementById('saveMonth').value);
+      const y = parseFloat(document.getElementById('saveYears').value);
+      const total = m * 12 * y;
+      document.getElementById('saveResult').textContent = `預估總儲蓄：約 ${total.toLocaleString()} 元`;
+    }
+
+    function convertCM() {
+      const cm = parseFloat(document.getElementById('cm').value);
+      const inch = cm / 2.54;
+      document.getElementById('cmResult').textContent = `${cm} cm ≈ ${inch.toFixed(2)} in`;
+    }
+  </script>
+</body>
+</html>

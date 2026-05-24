@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生活小工具整合頁</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white min-h-screen p-6 transition-colors duration-300">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">🛠️ 生活小工具整合頁</h1>
+    <button onclick="document.documentElement.classList.toggle('dark')" class="border px-3 py-1 rounded text-sm">🌗 主題切換</button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">溫度轉換器</h2>
+  <a href="tools/temp-converter.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+<div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">薪資試算</h2>
+  <a href="tools/salary-calculator.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+<div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">BMI 計算機</h2>
+  <a href="tools/bmi-calculator.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+<div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">年齡試算</h2>
+  <a href="tools/age-calculator.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+<div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">儲蓄累積試算</h2>
+  <a href="tools/savings-estimator.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+<div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">公分轉英吋</h2>
+  <a href="tools/cm-to-inch.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+<div class="bg-zinc-200 dark:bg-zinc-800 rounded-xl p-4 shadow hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold mb-2">所有工具整合頁</h2>
+  <a href="tools/all-in-one.html" class="text-blue-600 dark:text-blue-400 underline">🧮 前往工具</a>
+</div>
+  </div>
+</body>
+</html>

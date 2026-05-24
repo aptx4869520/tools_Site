@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>溫度轉換器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white min-h-screen p-6">
+  <div class="max-w-xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">溫度轉換器</h1>
+    
+<label class="block mb-2">輸入攝氏溫度：</label>
+<input id="celsius" type="number" class="p-2 border rounded w-full text-black" placeholder="攝氏">
+<button onclick="convertTemp()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded">轉換成華氏</button>
+<p id="result" class="mt-4 font-bold"></p>
+<a href="../index.html" class="tool-btn">🏠 回到主頁</a>
+<script>
+  function convertTemp() {
+    const c = document.getElementById('celsius').value;
+    const f = c * 9 / 5 + 32;
+    document.getElementById('result').textContent = `${c}°C = ${f.toFixed(1)}°F`;
+  }
+</script>
+
+  </div>
+</body>
+</html>

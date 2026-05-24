@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公分轉英吋</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white min-h-screen p-6">
+  <div class="max-w-xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">公分轉英吋</h1>
+    
+<label class="block mb-2">輸入長度（公分）：</label>
+<input id="cm" type="number" class="p-2 border rounded w-full text-black" placeholder="180">
+<button onclick="convert()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded">轉換成英吋</button>
+<p id="result" class="mt-4 font-bold"></p>
+<a href="../index.html" class="tool-btn">🏠 回到主頁</a>
+<script>
+  function convert() {
+    const cm = document.getElementById('cm').value;
+    const inch = cm / 2.54;
+    document.getElementById('result').textContent = `${cm} 公分 ≈ ${inch.toFixed(2)} 英吋`;
+  }
+</script>
+
+  </div>
+</body>
+</html>
